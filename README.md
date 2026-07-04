@@ -20,7 +20,16 @@ final model with cross-validation.
 - `Project2-Example.ipynb` — a worked reference example of the same methods on the
   Wisconsin breast-cancer dataset.
 - `helper.py` — plotting and confusion-matrix utilities.
-- `datasets/` — `heartdisease.csv` (UCI) and `breast_cancer_data.csv` (Wisconsin).
+- `datasets/` — folder for the datasets (not tracked; see below).
+
+## Datasets
+
+The datasets are **not included** in this repository. To run the notebooks, download them
+and place them under `datasets/`:
+
+- `datasets/heartdisease.csv` — [Heart Disease (UCI Machine Learning Repository)](https://archive.ics.uci.edu/dataset/45/heart+disease)
+  ([Kaggle mirror](https://www.kaggle.com/datasets/redwankarimsony/heart-disease-data)).
+- `datasets/breast_cancer_data.csv` — [Breast Cancer Wisconsin (Diagnostic) (Kaggle)](https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data).
 
 ## Tech stack
 

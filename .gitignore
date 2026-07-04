@@ -13,3 +13,6 @@ venv/
 # Exported figures
 *.png
 !images/*.png
+
+# Datasets (download separately — see README)
+datasets/*.csv
