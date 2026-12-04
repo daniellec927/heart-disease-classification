@@ -1,43 +1,40 @@
 # Heart Disease Classification
 
-A comparative study of binary-classification methods applied to the **heart-disease**
-dataset — predicting the presence of heart disease from clinical measurements. The project
-builds up several classifiers, compares them under consistent preprocessing, and selects a
-final model with cross-validation.
+Predicting whether a patient has heart disease from 13 clinical measurements (UCI Heart Disease data), comparing several classifiers under the same preprocessing.
 
-## Methods
+*UCLA course projects.*
 
-- **Data analysis** — target encoding, histograms, class-balance and correlation checks.
-- **K-Nearest Neighbors** — on raw vs. preprocessed data, with tuning of `n_neighbors`.
-- **Logistic Regression** — default model, regularization strength, and different penalties,
-  compared against KNN.
-- **Support Vector Machines** — linear vs. Gaussian (RBF) kernels, compared against logistic regression.
-- **Model selection** — cross-validation to choose the best-performing model.
+## Results
 
-## Files
+| Model | Test accuracy |
+|---|---|
+| KNN, raw features | 0.66 |
+| KNN, scaled + one-hot encoded | 0.75 |
+| Logistic regression (L2) | 0.82 |
+| Logistic regression (L1) | 0.83 |
+| SVM, linear kernel | 0.84 |
+| **Best model from 3-fold CV: linear SVM (C=0.1)** | **0.81** (CV accuracy 0.86) |
+| Decision tree (default) | 0.71 |
+| MLP (50, 50) | 0.82 |
 
-- `Project2.ipynb` — the main comparative-classification analysis (heart-disease dataset).
-- `Project2-Example.ipynb` — a worked reference example of the same methods on the
-  Wisconsin breast-cancer dataset.
-- `helper.py` — plotting and confusion-matrix utilities.
-- `datasets/` — folder for the datasets (not tracked; see below).
+- **Scaling** improved KNN by about 10 points, because KNN relies on distances between features.
+- **Simple models won:** linear models (logistic regression and linear SVM) beat KNN and the decision tree, and matched the MLP on this small dataset (303 patients).
+- **PCA** to 10 components helped the decision tree (0.71 → 0.78) but hurt the MLP (0.82 → 0.78).
 
-## Datasets
+## Notebooks
 
-The datasets are **not included** in this repository. To run the notebooks, download them
-and place them under `datasets/`:
+| Notebook | Contents |
+|---|---|
+| [`01_classifier_comparison.ipynb`](01_classifier_comparison.ipynb) | EDA, KNN (raw vs. preprocessed, tuning k), logistic regression (L1/L2, regularization strength), SVM (linear vs. RBF), and model selection with GridSearchCV |
+| [`02_trees_mlp_pca_kmeans.ipynb`](02_trees_mlp_pca_kmeans.ipynb) | Decision tree (visualization, feature importance, tuning), MLP, speed comparison, PCA, and k-means with the elbow method |
 
-- `datasets/heartdisease.csv` — [Heart Disease (UCI Machine Learning Repository)](https://archive.ics.uci.edu/dataset/45/heart+disease)
-  ([Kaggle mirror](https://www.kaggle.com/datasets/redwankarimsony/heart-disease-data)).
-- `datasets/breast_cancer_data.csv` — [Breast Cancer Wisconsin (Diagnostic) (Kaggle)](https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data).
+## Run it
 
-## Tech stack
-
-Python · scikit-learn · pandas · NumPy · matplotlib
-
-## Getting started
+Download `heartdisease.csv` ([UCI](https://archive.ics.uci.edu/dataset/45/heart+disease)) into `datasets/`, then:
 
 ```bash
 pip install -r requirements.txt
-jupyter notebook Project2.ipynb
+jupyter notebook
 ```
+
+Python · pandas · scikit-learn · matplotlib
